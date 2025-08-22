@@ -1,0 +1,63 @@
+<div class="login-container">
+  <h2 style="text-align:center; margin-bottom:16px">SmartCheck Cervejaria</h2>
+
+  <ng-container [ngSwitch]="step">
+    <form *ngSwitchCase="'login'" nz-form (ngSubmit)="onSubmit()" [formGroup]="form">
+      <nz-form-item>
+        <nz-form-label [nzSpan]="24">Email</nz-form-label>
+        <nz-form-control [nzSpan]="24">
+          <input nz-input formControlName="email" placeholder="adm@adm.com" />
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-label [nzSpan]="24">Senha</nz-form-label>
+        <nz-form-control [nzSpan]="24">
+          <input nz-input type="password" formControlName="password" placeholder="123" />
+        </nz-form-control>
+      </nz-form-item>
+      <button nz-button nzType="primary" nzBlock [disabled]="form.invalid">Entrar</button>
+      <div style="margin-top:8px; text-align:center">
+        <a (click)="goToRecover()">Esqueci minha senha</a>
+      </div>
+    </form>
+
+    <form *ngSwitchCase="'request'" nz-form [formGroup]="recoverForm">
+      <nz-alert *ngIf="errorMsg" nzType="error" [nzMessage]="errorMsg" style="margin-bottom:8px"></nz-alert>
+      <nz-form-item>
+        <nz-form-label [nzSpan]="24">Informe seu e-mail</nz-form-label>
+        <nz-form-control [nzSpan]="24">
+          <input nz-input formControlName="email" placeholder="adm@adm.com" />
+        </nz-form-control>
+      </nz-form-item>
+      <button nz-button nzType="primary" nzBlock (click)="requestCode()">Enviar código</button>
+    </form>
+
+    <form *ngSwitchCase="'verify'" nz-form [formGroup]="recoverForm">
+      <nz-alert *ngIf="errorMsg" nzType="error" [nzMessage]="errorMsg" style="margin-bottom:8px"></nz-alert>
+      <nz-form-item>
+        <nz-form-label [nzSpan]="24">Código recebido</nz-form-label>
+        <nz-form-control [nzSpan]="24">
+          <input nz-input formControlName="code" placeholder="123" />
+        </nz-form-control>
+      </nz-form-item>
+      <button nz-button nzType="primary" nzBlock (click)="verifyCode()">Confirmar código</button>
+    </form>
+
+    <form *ngSwitchCase="'reset'" nz-form [formGroup]="recoverForm">
+      <nz-alert *ngIf="errorMsg" nzType="error" [nzMessage]="errorMsg" style="margin-bottom:8px"></nz-alert>
+      <nz-form-item>
+        <nz-form-label [nzSpan]="24">Nova senha</nz-form-label>
+        <nz-form-control [nzSpan]="24">
+          <input nz-input type="password" formControlName="newPassword" />
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-label [nzSpan]="24">Confirmar senha</nz-form-label>
+        <nz-form-control [nzSpan]="24">
+          <input nz-input type="password" formControlName="confirmPassword" />
+        </nz-form-control>
+      </nz-form-item>
+      <button nz-button nzType="primary" nzBlock (click)="saveNewPassword()">Salvar e entrar</button>
+    </form>
+  </ng-container>
+</div>

@@ -1,0 +1,131 @@
+/* You can add global styles to this file, and also import other style files */
+@import 'ng-zorro-antd/ng-zorro-antd.min.css';
+
+/* Custom theme colors */
+:root {
+  --primary-color: #ffd700;
+  --primary-hover: #ffed4e;
+  --dark-bg: #1a1a1a;
+  --dark-text: #ffffff;
+  --light-bg: #ffffff;
+  --light-text: #1a1a1a;
+}
+
+/* Override NG-Zorro primary color */
+.ant-btn-primary {
+  background-color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+  color: var(--dark-text) !important;
+}
+
+.ant-btn-primary:hover {
+  background-color: var(--primary-hover) !important;
+  border-color: var(--primary-hover) !important;
+}
+
+.ant-btn-ghost {
+  color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+}
+
+.ant-btn-ghost:hover {
+  color: var(--primary-hover) !important;
+  border-color: var(--primary-hover) !important;
+}
+
+/* Menu dark theme */
+.ant-menu-dark {
+  background: var(--dark-bg) !important;
+}
+
+.ant-menu-dark .ant-menu-item-selected {
+  background-color: var(--primary-color) !important;
+  color: var(--dark-text) !important;
+}
+
+.ant-menu-dark .ant-menu-item:hover {
+  background-color: rgba(255, 215, 0, 0.1) !important;
+}
+
+/* Layout components */
+.ant-layout-sider {
+  background: var(--dark-bg) !important;
+}
+
+.ant-layout-header {
+  background: var(--light-bg) !important;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.ant-layout-content {
+  background: var(--light-bg) !important;
+}
+
+.ant-layout-footer {
+  background: var(--light-bg) !important;
+  border-top: 1px solid #f0f0f0;
+}
+
+/* Cards and content areas */
+.ant-card {
+  background: var(--light-bg) !important;
+  border: 1px solid #f0f0f0;
+}
+
+/* Form elements */
+.ant-input:focus,
+.ant-input-focused {
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.2) !important;
+}
+
+.ant-select-focused .ant-select-selector {
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.2) !important;
+}
+
+/* Tabs */
+.ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: var(--primary-color) !important;
+}
+
+.ant-tabs-ink-bar {
+  background: var(--primary-color) !important;
+}
+
+/* Modal */
+.ant-modal-header {
+  background: var(--light-bg) !important;
+}
+
+.ant-modal-footer {
+  background: var(--light-bg) !important;
+}
+
+/* Table */
+.ant-table-thead > tr > th {
+  background: #fafafa !important;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+/* Switch */
+.ant-switch-checked {
+  background-color: var(--primary-color) !important;
+}
+
+/* Date picker */
+.ant-picker-focused {
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.2) !important;
+}
+
+/* Dropdown */
+.ant-dropdown-menu-item:hover {
+  background-color: rgba(255, 215, 0, 0.1) !important;
+}
+
+/* Badge */
+.ant-badge-count {
+  background: var(--primary-color) !important;
+  color: var(--dark-text) !important;
+}

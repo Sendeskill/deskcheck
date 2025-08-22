@@ -1,0 +1,117 @@
+<nz-layout class="app-layout">
+  <nz-sider nzTheme="dark"
+            [nzCollapsible]="true"
+            [nzCollapsed]="isCollapsed()"
+            [nzWidth]="220"
+            [nzBreakpoint]="'lg'"
+            class="app-sider">
+    <div class="logo">DeskCheck</div>
+    <ul nz-menu
+        nzTheme="dark"
+        nzMode="inline"
+        [nzInlineCollapsed]="isCollapsed()">
+      <li nz-menu-item
+          routerLink="/home"
+          routerLinkActive="ant-menu-item-selected"
+          [routerLinkActiveOptions]="{ exact: true }">
+        <span nz-icon
+              nzType="home"></span>
+        <span>Home</span>
+      </li>
+      <li nz-menu-item
+          routerLink="/dashboard"
+          routerLinkActive="ant-menu-item-selected"
+          [routerLinkActiveOptions]="{ exact: true }">
+        <span nz-icon
+              nzType="dashboard"></span>
+        <span>Dashboard</span>
+      </li>
+      <li nz-menu-item
+          routerLink="/equipment"
+          routerLinkActive="ant-menu-item-selected"
+          [routerLinkActiveOptions]="{ exact: true }">
+        <span nz-icon
+              nzType="tool"></span>
+        <span>Equipamentos</span>
+      </li>
+      <li nz-menu-item
+          routerLink="/checklists"
+          routerLinkActive="ant-menu-item-selected"
+          [routerLinkActiveOptions]="{ exact: true }">
+        <span nz-icon
+              nzType="check-square"></span>
+        <span>Checklists</span>
+      </li>
+      <li nz-menu-item
+          routerLink="/reports"
+          routerLinkActive="ant-menu-item-selected"
+          [routerLinkActiveOptions]="{ exact: true }">
+        <span nz-icon
+              nzType="file-text"></span>
+        <span>Relatórios</span>
+      </li>
+    </ul>
+  </nz-sider>
+  <nz-layout>
+    <nz-header class="app-header">
+      <button nz-button
+              nzType="text"
+              nzShape="circle"
+              (click)="toggleCollapsed()">
+        <span nz-icon
+              [nzType]="isCollapsed() ? 'menu-unfold' : 'menu-fold'"></span>
+      </button>
+      <div class="spacer"></div>
+      <a nz-dropdown
+         [nzDropdownMenu]="notifMenu"
+         nzTrigger="click"
+         class="header-icon"
+         nzPlacement="bottomRight">
+        <nz-badge [nzCount]="3">
+          <span nz-icon
+                nzType="bell"
+                style="font-size:18px"></span>
+        </nz-badge>
+      </a>
+      <nz-dropdown-menu #notifMenu="nzDropdownMenu">
+        <ul nz-menu
+            style="min-width:260px">
+          <li nz-menu-item>
+            <div><strong>Checklist</strong> TF-500 pendente</div>
+            <small>há 5 min</small>
+          </li>
+          <li nz-menu-item>
+            <div><strong>Alarme</strong> Envasadora ENV-3K</div>
+            <small>há 12 min</small>
+          </li>
+          <li nz-menu-item>
+            <div><strong>Relatório</strong> disponível para download</div>
+            <small>há 30 min</small>
+          </li>
+        </ul>
+      </nz-dropdown-menu>
+      <div class="user">
+        <span nz-icon
+              nzType="user"></span>
+        <span>{{ username() }}</span>
+      </div>
+      <button nz-button
+              nzType="primary"
+              nzGhost
+              nzSize="small"
+              class="logout"
+              (click)="onLogout()">
+        <span nz-icon
+              nzType="poweroff"></span>
+        <span>Sair</span>
+      </button>
+    </nz-header>
+    <nz-content class="app-content">
+      <router-outlet></router-outlet>
+    </nz-content>
+    <nz-footer class="app-footer">
+      <div class="footer-left">SmartCheck Cervejaria</div>
+      <div class="footer-right">Desenvolvido por <strong>Sendeski</strong> 🍺</div>
+    </nz-footer>
+  </nz-layout>
+</nz-layout>

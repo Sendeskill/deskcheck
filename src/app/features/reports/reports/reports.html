@@ -1,0 +1,74 @@
+<nz-tabs>
+  <nz-tab nzTitle="Visão Geral" nzForceRender>
+    <nz-card [nzTitle]="generalTitle.text">
+      <apx-chart [series]="generalSeries" [chart]="generalChart" [xaxis]="generalXAxis"></apx-chart>
+    </nz-card>
+    <nz-card nzTitle="Resumo de Equipamentos" style="margin-top:16px">
+      <nz-table [nzData]="equipmentData">
+        <thead>
+          <tr>
+            <th>Equipamento</th>
+            <th>Uptime</th>
+            <th>Alarmes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let e of equipmentData">
+            <td>{{ e.name }}</td>
+            <td>{{ e.uptime }}</td>
+            <td>{{ e.alarms }}</td>
+          </tr>
+        </tbody>
+      </nz-table>
+    </nz-card>
+    <nz-card nzTitle="Resumo de Checklists" style="margin-top:16px">
+      <apx-chart [series]="checklistDonutSeries" [chart]="checklistDonutChart"></apx-chart>
+    </nz-card>
+  </nz-tab>
+  <nz-tab nzTitle="Equipamentos" nzForceRender>
+    <nz-card nzTitle="Equipamentos">
+      <apx-chart [series]="equipmentTrendSeries" [chart]="equipmentTrendChart" [xaxis]="equipmentTrendXAxis"></apx-chart>
+    </nz-card>
+    <nz-card nzTitle="Tabela de Equipamentos" style="margin-top:16px">
+      <nz-table [nzData]="equipmentData">
+        <thead>
+          <tr>
+            <th>Equipamento</th>
+            <th>Uptime</th>
+            <th>Alarmes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let e of equipmentData">
+            <td>{{ e.name }}</td>
+            <td>{{ e.uptime }}</td>
+            <td>{{ e.alarms }}</td>
+          </tr>
+        </tbody>
+      </nz-table>
+    </nz-card>
+  </nz-tab>
+  <nz-tab nzTitle="Checklists" nzForceRender>
+    <nz-card [nzTitle]="checklistTitle.text">
+      <apx-chart [series]="checklistDonutSeries" [chart]="checklistDonutChart"></apx-chart>
+    </nz-card>
+    <nz-card nzTitle="Tabela de Checklists" style="margin-top:16px">
+      <nz-table [nzData]="checklistData">
+        <thead>
+          <tr>
+            <th>Equipamento</th>
+            <th>Válido</th>
+            <th>Data</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let c of checklistData">
+            <td>{{ c.equipment }}</td>
+            <td>{{ c.valid ? 'Sim' : 'Não' }}</td>
+            <td>{{ c.date | date:'shortDate' }}</td>
+          </tr>
+        </tbody>
+      </nz-table>
+    </nz-card>
+  </nz-tab>
+</nz-tabs>

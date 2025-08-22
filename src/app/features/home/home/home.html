@@ -1,0 +1,47 @@
+<nz-card nzTitle="Painel de Navegação">
+  <nz-row [nzGutter]="16">
+    <nz-col [nzSpan]="6">
+      <nz-card nzHoverable routerLink="/equipment">
+        <span nz-icon nzType="tool"></span>
+        <div>Equipamentos</div>
+      </nz-card>
+    </nz-col>
+    <nz-col [nzSpan]="6">
+      <nz-card nzHoverable routerLink="/checklists">
+        <span nz-icon nzType="check-square"></span>
+        <div>Checklists</div>
+      </nz-card>
+    </nz-col>
+    <nz-col [nzSpan]="6">
+      <nz-card nzHoverable routerLink="/reports">
+        <span nz-icon nzType="file-text"></span>
+        <div>Relatórios</div>
+      </nz-card>
+    </nz-col>
+    <nz-col [nzSpan]="6">
+      <nz-card nzHoverable routerLink="/dashboard">
+        <span nz-icon nzType="dashboard"></span>
+        <div>Dashboard</div>
+      </nz-card>
+    </nz-col>
+  </nz-row>
+</nz-card>
+
+<nz-card nzTitle="Lista de Itens" style="margin-top:16px">
+  <nz-table #basicTable [nzData]="listOfData">
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>Idade</th>
+        <th>Endereço</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of basicTable.data">
+        <td>{{ item.name }}</td>
+        <td>{{ item.age }}</td>
+        <td>{{ item.address }}</td>
+      </tr>
+    </tbody>
+  </nz-table>
+</nz-card>

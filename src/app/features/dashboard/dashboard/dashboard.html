@@ -1,0 +1,45 @@
+<div class="dashboard-grid">
+  <nz-row [nzGutter]="16">
+    <nz-col [nzSpan]="8">
+      <nz-card nzTitle="Produção">
+        <h2>12.340 L</h2>
+        <p>Produzidos no mês</p>
+      </nz-card>
+    </nz-col>
+    <nz-col [nzSpan]="8">
+      <nz-card nzTitle="Equipamentos em operação">
+        <h2>57</h2>
+        <p>De 60</p>
+      </nz-card>
+    </nz-col>
+    <nz-col [nzSpan]="8">
+      <nz-card nzTitle="Ocorrências">
+        <h2>7</h2>
+        <p>Últimos 7 dias</p>
+      </nz-card>
+    </nz-col>
+  </nz-row>
+
+  <nz-row [nzGutter]="16" style="margin-top:16px">
+    <nz-col [nzSpan]="12">
+      <nz-card [nzTitle]="salesTitle.text">
+        <apx-chart
+          [series]="salesSeries"
+          [chart]="salesChart"
+          [xaxis]="salesXAxis"
+          [dataLabels]="salesDataLabels"
+          [stroke]="salesStroke"
+        ></apx-chart>
+      </nz-card>
+    </nz-col>
+    <nz-col [nzSpan]="12">
+      <nz-card [nzTitle]="statusTitle.text">
+        <apx-chart
+          [series]="statusSeries"
+          [chart]="statusChart"
+          [xaxis]="statusXAxis"
+        ></apx-chart>
+      </nz-card>
+    </nz-col>
+  </nz-row>
+</div>
