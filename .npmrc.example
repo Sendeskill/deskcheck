@@ -1,0 +1,20 @@
+# Exemplo de configuração para o registry privado da Ambev
+# ATENÇÃO: Este é apenas um exemplo. As URLs e tokens reais devem ser fornecidos pela equipe da Ambev.
+
+# Opção 1: Registry específico para o escopo @ambev
+@ambev:registry=https://celebration-dev.ambevdevs.com.br/npm/
+//celebration-dev.ambevdevs.com.br/npm/:_authToken=SEU_TOKEN_AQUI
+
+# Opção 2: Registry específico para o escopo @celebration  
+@celebration:registry=https://celebration-dev.ambevdevs.com.br/npm/
+//celebration-dev.ambevdevs.com.br/npm/:_authToken=SEU_TOKEN_AQUI
+
+# Opção 3: Possível registry interno da Ambev
+@ambev:registry=https://registry.ambev.com.br/
+//registry.ambev.com.br/:_authToken=SEU_TOKEN_AQUI
+
+# INSTRUÇÕES:
+# 1. Copie este arquivo para .npmrc (sem a extensão .example)
+# 2. Substitua 'SEU_TOKEN_AQUI' pelo token real fornecido pela Ambev
+# 3. Confirme a URL correta do registry com a equipe da Ambev
+# 4. NÃO faça commit do arquivo .npmrc com tokens reais
